@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>Daylight — your personal to-do list</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>daylight<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Task filters">
+          <button class="nav-link is-active" type="button" data-filter="all">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>All tasks</span>
+            <span class="nav-count" id="all-count">0</span>
+          </button>
+          <button class="nav-link" type="button" data-filter="today">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span>Today</span>
+            <span class="nav-count" id="today-count">0</span>
+          </button>
+          <button class="nav-link" type="button" data-filter="upcoming">
+            <span class="nav-icon" aria-hidden="true">▦</span>
+            <span>Upcoming</span>
+          </button>
+          <button class="nav-link" type="button" data-filter="completed">
+            <span class="nav-icon" aria-hidden="true">✓</span>
+            <span>Completed</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <div class="note-sparkle" aria-hidden="true">✳</div>
+          <p class="note-title">Make room for what matters.</p>
+          <p class="note-copy">One small step at a time. You've got this.</p>
+          <div class="note-decoration" aria-hidden="true">✳</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="avatar" aria-hidden="true">Y</span>
+          <span class="profile-name">Your workspace</span>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>My tasks</strong></div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Search tasks</span>
+            <input id="search-input" type="search" placeholder="Search anything..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+        </header>
+
+        <section class="task-page" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="today-label"></p>
+              <h1 id="page-title">My tasks<span class="heading-dot">.</span></h1>
+              <p class="page-subtitle">A little progress each day adds up to big results.</p>
+            </div>
+            <button class="primary-button" id="open-task-form" type="button">
+              <span aria-hidden="true">+</span> Add a task
+            </button>
+          </div>
+
+          <section class="progress-card" aria-label="Daily progress">
+            <div class="progress-copy">
+              <span class="progress-label">YOUR DAILY PROGRESS</span>
+              <p><strong id="progress-summary">0 of 0 tasks completed</strong><span id="progress-message"> — let’s make today count.</span></p>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Tasks completed today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="progress-percent" id="progress-percent">0%</div>
+          </section>
+
+          <form class="quick-add" id="quick-add-form">
+            <span class="quick-add-plus" aria-hidden="true">+</span>
+            <label class="visually-hidden" for="quick-add-title">Add a new task</label>
+            <input id="quick-add-title" name="title" type="text" maxlength="120" placeholder="Add a task and press Enter..." required>
+            <button type="submit" aria-label="Add task">Add task <span aria-hidden="true">↵</span></button>
+          </form>
+
+          <div class="list-toolbar">
+            <div class="list-heading">
+              <h2 id="list-title">All tasks</h2>
+              <span class="task-total" id="visible-count">0</span>
+            </div>
+            <label class="sort-control">
+              <span class="visually-hidden">Sort tasks</span>
+              <select id="sort-select">
+                <option value="date">Sort: Due date</option>
+                <option value="priority">Sort: Priority</option>
+                <option value="created">Sort: Recently added</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <h3 id="empty-title">A fresh start.</h3>
+            <p id="empty-copy">Add a task to get your day moving.</p>
+            <button type="button" class="text-button" id="empty-add">Create your first task <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+      <form class="dialog-form" id="task-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">YOUR NEXT SMALL WIN</p>
+            <h2 id="dialog-title">Create a task</h2>
+          </div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label class="field-label" for="task-title">Task name</label>
+        <input class="text-field" id="task-title" name="title" type="text" maxlength="120" placeholder="What needs to get done?" required>
+        <label class="field-label" for="task-description">Notes <span class="optional">(optional)</span></label>
+        <textarea class="text-field textarea-field" id="task-description" name="description" rows="3" maxlength="300" placeholder="Add a little more detail..."></textarea>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="task-date">Due date</label>
+            <input class="text-field" id="task-date" name="dueDate" type="date">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="task-priority">Priority</label>
+            <select class="text-field" id="task-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-dialog" type="button">Cancel</button>
+          <button class="primary-button" id="save-task" type="submit">Create task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
