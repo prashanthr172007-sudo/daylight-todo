@@ -26,7 +26,7 @@ const samples = [
     id: "sample-3",
     title: "Drink a glass of water",
     description: "Small habits make a big difference.",
-    dueDate: "",
+    dueDate: todayISO,
     priority: "medium",
     completed: true,
     createdAt: "2026-01-01T08:00:00.000Z",
@@ -199,7 +199,7 @@ function render() {
   const todayCompleted = todayTasks.filter((task) => task.completed).length;
   const progress = todayTasks.length ? Math.round((todayCompleted / todayTasks.length) * 100) : 0;
 
-  document.querySelector("#all-count").textContent = String(tasks.filter((task) => !task.completed).length);
+  document.querySelector("#all-count").textContent = String(tasks.length);
   document.querySelector("#today-count").textContent = String(todayTasks.filter((task) => !task.completed).length);
   document.querySelector("#list-title").textContent = filterNames[activeFilter];
   document.querySelector("#visible-count").textContent = String(visibleTasks.length);

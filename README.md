@@ -20,6 +20,10 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+## Screenshot
+
+![Daylight to-do app running in a desktop browser](daylight-screenshot.png)
+
 ## Google AI Studio prompt
 
 Paste this prompt into Google AI Studio to generate the application:
